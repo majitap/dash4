@@ -1,0 +1,32 @@
+/* 네이버 나눔바른고딕. 자주 쓰는 글자만 담은 가벼운 파일(굵기 셋)을 jsDelivr에서 받는다.
+   기기에 이미 깔려 있으면 그것을 먼저 쓴다. */
+
+@font-face {
+  font-family: "NanumBarunGothic";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: local("NanumBarunGothic Light"), local("나눔바른고딕 Light"),
+    url("https://cdn.jsdelivr.net/gh/moonspam/NanumBarunGothic@1.2/NanumBarunGothicLightSubset.woff2") format("woff2"),
+    url("https://cdn.jsdelivr.net/gh/moonspam/NanumBarunGothic@1.2/NanumBarunGothicLightSubset.woff") format("woff");
+}
+
+@font-face {
+  font-family: "NanumBarunGothic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local("NanumBarunGothic"), local("나눔바른고딕"),
+    url("https://cdn.jsdelivr.net/gh/moonspam/NanumBarunGothic@1.2/NanumBarunGothicSubset.woff2") format("woff2"),
+    url("https://cdn.jsdelivr.net/gh/moonspam/NanumBarunGothic@1.2/NanumBarunGothicSubset.woff") format("woff");
+}
+
+@font-face {
+  font-family: "NanumBarunGothic";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local("NanumBarunGothic Bold"), local("나눔바른고딕 Bold"),
+    url("https://cdn.jsdelivr.net/gh/moonspam/NanumBarunGothic@1.2/NanumBarunGothicBoldSubset.woff2") format("woff2"),
+    url("https://cdn.jsdelivr.net/gh/moonspam/NanumBarunGothic@1.2/NanumBarunGothicBoldSubset.woff") format("woff");
+}

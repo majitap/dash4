@@ -1,0 +1,173 @@
+/* ------------------------------------------------------------------
+   dash4 토큰
+   원칙 1. 색은 세 가지 뜻으로만 쓴다: 지금(청록), 고장(빨강), 주의(호박).
+           정상인 것은 색이 없다. 잉크의 진하기로만 말한다.
+   원칙 2. 면을 나누지 않는다. 흰 종이 한 장에 선과 여백으로 자리를 잡는다.
+   원칙 3. 큰 숫자는 가는 획, 이름은 굵은 획. 굵기 셋(300, 400, 700)만 쓴다.
+------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --sunken: #f4f5f5;
+  --hover: #f0f1f2;
+  --raise: #ffffff;
+
+  --ink: #131416;
+  --ink-2: #474a50;
+  --ink-3: #6c7078;
+  --ink-4: #a3a7ae;
+  --on-ink: #ffffff;
+
+  --rule: #e7e8ea;
+  --rule-2: #cfd2d6;
+
+  /* 지금 살아 있는 것 */
+  --live: #008c7a;
+  --live-ink: #00705f;
+  --live-wash: rgba(0, 140, 122, 0.1);
+  /* 고장 */
+  --crit: #d9362b;
+  --crit-ink: #b9261c;
+  --crit-wash: rgba(217, 54, 43, 0.08);
+  /* 주의 */
+  --warn: #cf8100;
+  --warn-ink: #8a5600;
+  --warn-wash: rgba(207, 129, 0, 0.12);
+  --on-status: #ffffff;
+
+  /* 기록표의 자국 */
+  --mark: rgba(19, 20, 22, 0.3);
+  --mark-strong: rgba(19, 20, 22, 0.62);
+  --trace: #131416;
+  --grid: #eeeff0;
+  --grid-2: #dfe1e4;
+
+  /* 범주 구분이 꼭 필요한 곳에만 (저장소 종류, 시간이 쓰이는 단계) */
+  --cat-1: #2a78d6;
+  --cat-2: #eb6834;
+  --cat-3: #1baf7a;
+  --cat-4: #eda100;
+  --cat-5: #e87ba4;
+
+  /* 양을 나타내는 한 가지 색의 단계 (잉크의 진하기) */
+  --seq-0: #f1f2f3;
+  --seq-1: #d6d8dc;
+  --seq-2: #a9adb4;
+  --seq-3: #6c7078;
+  --seq-4: #1c1d20;
+
+  --r-1: 4px;
+  --r-2: 8px;
+  --r-3: 12px;
+  --r-pill: 999px;
+
+  --shadow: 0 16px 48px -12px rgba(19, 20, 22, 0.22), 0 2px 6px rgba(19, 20, 22, 0.06);
+  --scrim: rgba(19, 20, 22, 0.32);
+
+  --font: "NanumBarunGothic", "나눔바른고딕", "Nanum Gothic", "나눔고딕", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --mono: "Nanum Gothic Coding", "나눔고딕코딩", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --t-12: 0.75rem;
+  --t-13: 0.8125rem;
+  --t-15: 0.9375rem;
+  --t-17: 1.0625rem;
+  --t-20: 1.25rem;
+  --t-26: 1.625rem;
+  --t-34: 2.125rem;
+  --t-48: 3rem;
+  --t-clock: clamp(3.25rem, 2rem + 4.4vw, 5.5rem);
+
+  --gutter: clamp(18px, 4vw, 56px);
+  --maxw: 1440px;
+  --label-w: 176px;
+  --read-w: 132px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --bg: #0f1012;
+    --sunken: #17181b;
+    --hover: #1b1c20;
+    --raise: #17181b;
+    --ink: #eeeff1;
+    --ink-2: #b6b9bf;
+    --ink-3: #8a8e96;
+    --ink-4: #5d6168;
+    --on-ink: #0f1012;
+    --rule: #232529;
+    --rule-2: #363940;
+    --live: #2ccbb5;
+    --live-ink: #4fdcc8;
+    --live-wash: rgba(44, 203, 181, 0.13);
+    --crit: #ff6b5e;
+    --crit-ink: #ff8a7f;
+    --crit-wash: rgba(255, 107, 94, 0.12);
+    --warn: #ffb23e;
+    --warn-ink: #ffc56b;
+    --warn-wash: rgba(255, 178, 62, 0.13);
+    --on-status: #0f1012;
+    --mark: rgba(238, 239, 241, 0.3);
+    --mark-strong: rgba(238, 239, 241, 0.62);
+    --trace: #eeeff1;
+    --grid: #1b1c20;
+    --grid-2: #2a2c31;
+    --cat-1: #3987e5;
+    --cat-2: #d95926;
+    --cat-3: #199e70;
+    --cat-4: #c98500;
+    --cat-5: #d55181;
+    --seq-0: #1b1c20;
+    --seq-1: #33363c;
+    --seq-2: #5d6168;
+    --seq-3: #9a9ea6;
+    --seq-4: #eeeff1;
+    --shadow: 0 16px 48px -12px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.4);
+    --scrim: rgba(0, 0, 0, 0.55);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1012;
+  --sunken: #17181b;
+  --hover: #1b1c20;
+  --raise: #17181b;
+  --ink: #eeeff1;
+  --ink-2: #b6b9bf;
+  --ink-3: #8a8e96;
+  --ink-4: #5d6168;
+  --on-ink: #0f1012;
+  --rule: #232529;
+  --rule-2: #363940;
+  --live: #2ccbb5;
+  --live-ink: #4fdcc8;
+  --live-wash: rgba(44, 203, 181, 0.13);
+  --crit: #ff6b5e;
+  --crit-ink: #ff8a7f;
+  --crit-wash: rgba(255, 107, 94, 0.12);
+  --warn: #ffb23e;
+  --warn-ink: #ffc56b;
+  --warn-wash: rgba(255, 178, 62, 0.13);
+  --on-status: #0f1012;
+  --mark: rgba(238, 239, 241, 0.3);
+  --mark-strong: rgba(238, 239, 241, 0.62);
+  --trace: #eeeff1;
+  --grid: #1b1c20;
+  --grid-2: #2a2c31;
+  --cat-1: #3987e5;
+  --cat-2: #d95926;
+  --cat-3: #199e70;
+  --cat-4: #c98500;
+  --cat-5: #d55181;
+  --seq-0: #1b1c20;
+  --seq-1: #33363c;
+  --seq-2: #5d6168;
+  --seq-3: #9a9ea6;
+  --seq-4: #eeeff1;
+  --shadow: 0 16px 48px -12px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.4);
+  --scrim: rgba(0, 0, 0, 0.55);
+}

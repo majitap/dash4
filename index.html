@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GitLab 하루 · dash4</title>
+    <meta
+      name="description"
+      content="GitLab Self-Managed의 하루를 한 장의 기록표로 봅니다. 파이프라인, 배포, 지연, 인시던트를 같은 시간축에 놓고 되감아 볼 수 있습니다."
+    />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1012" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <script>
+      // 저장된 테마를 첫 페인트 전에 적용한다.
+      try {
+        var t = localStorage.getItem("dash4-theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/moonspam/NanumBarunGothic@1.2/NanumBarunGothicSubset.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/moonspam/NanumBarunGothic@1.2/NanumBarunGothicBoldSubset.woff2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding:wght@400;700&display=swap" />
+    <link rel="stylesheet" href="css/fonts.css?v=1" />
+    <link rel="stylesheet" href="css/tokens.css?v=1" />
+    <link rel="stylesheet" href="css/base.css?v=1" />
+    <link rel="stylesheet" href="css/views.css?v=1" />
+    <link rel="modulepreload" href="js/main.js?v=1" />
+  </head>
+  <body>
+    <a class="skip-link" href="#view">본문으로 건너뛰기</a>
+    <div id="app">
+      <header class="top" id="top"></header>
+      <main class="view" id="view" tabindex="-1"></main>
+      <footer class="foot" id="foot"></footer>
+    </div>
+    <div id="drawer-root"></div>
+    <div id="palette-root"></div>
+    <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+    <div class="tip" id="tip" role="tooltip" hidden></div>
+    <noscript>
+      <p style="padding: 24px">이 대시보드는 JavaScript가 켜져 있어야 동작합니다.</p>
+    </noscript>
+    <script type="module" src="js/main.js?v=1"></script>
+  </body>
+</html>
